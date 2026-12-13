@@ -31,7 +31,7 @@ class MainActivity : Activity() {
         densityBar.max = 100
         densityBar.progress = (((prefs.getFloat("density", 1f) - 0.6f) * 100f).toInt()).coerceIn(0, 100)
         densityValue.text = densityLabel(0.6f + densityBar.progress / 100f)
-        densityBar.setOnSeekBarChangeListener(object : SimpleSeek {
+        densityBar.setOnSeekBarChangeListener(object : SimpleSeek() {
             override fun onProgressChanged(bar: SeekBar?, progress: Int, fromUser: Boolean) {
                 val d = 0.6f + progress / 100f
                 prefs.edit().putFloat("density", d).apply()
@@ -43,7 +43,7 @@ class MainActivity : Activity() {
         fpsBar.max = 50
         fpsBar.progress = (prefs.getInt("fps", 30) - 10).coerceIn(0, 50)
         fpsValue.text = getString(R.string.fps_value, prefs.getInt("fps", 30))
-        fpsBar.setOnSeekBarChangeListener(object : SimpleSeek {
+        fpsBar.setOnSeekBarChangeListener(object : SimpleSeek() {
             override fun onProgressChanged(bar: SeekBar?, progress: Int, fromUser: Boolean) {
                 val f = progress + 10
                 prefs.edit().putInt("fps", f).apply()

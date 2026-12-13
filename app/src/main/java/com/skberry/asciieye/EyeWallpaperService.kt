@@ -135,16 +135,12 @@ class EyeWallpaperService : WallpaperService() {
             super.onSurfaceDestroyed(holder)
         }
 
-        override fun onTouchEvent(event: MotionEvent): Boolean {
+        override fun onTouchEvent(event: MotionEvent) {
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN,
                 MotionEvent.ACTION_MOVE,
-                MotionEvent.ACTION_POINTER_DOWN -> {
-                    aim(event.x, event.y)
-                    return true
-                }
+                MotionEvent.ACTION_POINTER_DOWN -> aim(event.x, event.y)
             }
-            return true
         }
 
         override fun onCommand(
