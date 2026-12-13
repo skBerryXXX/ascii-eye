@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ASCII Eye</string>
+    <string name="wallpaper_description">Black screen with a realistic ASCII eye that follows your finger and blinks.</string>
+    <string name="intro">A black screen with an eye drawn from ASCII characters. The eye looks toward your finger and blinks every few seconds.</string>
+    <string name="set_wallpaper">Set as wallpaper</string>
+    <string name="settings_title">Settings</string>
+    <string name="density_title">Grid density</string>
+    <string name="density_value">density %1$.2f (about %2$d columns)</string>
+    <string name="fps_title">Frame rate limit</string>
+    <string name="fps_value">%1$d fps</string>
+    <string name="tilt_title">Gyroscope tilt fallback</string>
+    <string name="tilt_hint">Most launchers do not forward touches to live wallpapers. With this enabled the eye follows how you tilt the phone.</string>
+    <string name="help_title">How to enable</string>
+    <string name="help_text">1. Tap “Set as wallpaper”.\n2. Pick “ASCII Eye” in the live wallpaper list.\n3. Tap “Set wallpaper”. If your launcher shows a “Home screen / Home and lock screen” dialog, choose either.\n\nNote: Android may stop the animation while the screen is off — that is normal and saves battery.</string>
+</resources>
