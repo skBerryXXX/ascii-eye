@@ -11,15 +11,25 @@ android {
         applicationId = "com.skberry.asciieye"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
+    }
+
+    signingConfigs {
+        create("stable") {
+            storeFile = rootProject.file("signing/ascii-eye.jks")
+            storePassword = "android"
+            keyAlias = "ascii-eye"
+            keyPassword = "android"
+            storeType = "JKS"
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
             isShrinkResources = false
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("stable")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

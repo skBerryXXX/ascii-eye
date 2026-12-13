@@ -19,16 +19,7 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Debug keystore
-        run: |
-          mkdir -p "$HOME/.android"
-          keytool -genkeypair -v \
-            -keystore "$HOME/.android/debug.keystore" \
-            -storepass android -keypass android \
-            -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=Android Debug,O=Android,C=US"
-
-      - name: Assemble release (debug-signed)
+      - name: Assemble release (signed with the repo key)
         run: gradle assembleRelease --no-daemon --stacktrace
 
       - name: Collect APK
