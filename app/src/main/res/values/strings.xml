@@ -1,16 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ASCII Eye</string>
-    <string name="wallpaper_description">Black screen with a realistic ASCII eye that follows your finger and blinks.</string>
-    <string name="intro">A black screen with an eye drawn from ASCII characters. The eye looks toward your finger and blinks every few seconds.</string>
-    <string name="set_wallpaper">Set as wallpaper</string>
+    <string name="wp_eye">ASCII Eye</string>
+    <string name="wp_spider">ASCII Spider</string>
+    <string name="wp_rain">ASCII Rain</string>
+    <string name="wp_eye_desc">A black screen with a realistic ASCII eye that follows your finger and blinks.</string>
+    <string name="wp_spider_desc">An ASCII spider sitting on a silk web. It walks after you tilt the phone and moves its legs while walking.</string>
+    <string name="wp_rain_desc">Sparse ASCII rain falling on a black screen. Tilt the phone to shift the wind.</string>
+
+    <string name="intro">Live wallpapers drawn from characters only. Pick one below — each follows the tilt of the phone, because most launchers do not forward taps to live wallpapers.</string>
+    <string name="apply">Set as wallpaper</string>
     <string name="settings_title">Settings</string>
     <string name="density_title">Grid density</string>
     <string name="density_value">grid density ×%1$.2f of default</string>
     <string name="fps_title">Frame rate limit</string>
     <string name="fps_value">%1$d fps</string>
     <string name="tilt_title">Gyroscope tilt fallback</string>
-    <string name="tilt_hint">Most launchers do not forward touches to live wallpapers. With this enabled the eye follows how you tilt the phone.</string>
+    <string name="tilt_hint">With this on, every wallpaper follows how you tilt the phone. Turn it off if you want the still version.</string>
     <string name="help_title">How to enable</string>
-    <string name="help_text">1. Tap “Set as wallpaper”.\n2. Pick “ASCII Eye” in the live wallpaper list.\n3. Tap “Set wallpaper”. If your launcher shows a “Home screen / Home and lock screen” dialog, choose either.\n\nNote: Android may stop the animation while the screen is off — that is normal and saves battery.</string>
+    <string name="help_text">1. Tap “Set as wallpaper” on the one you like.\n2. The system shows the live wallpaper preview — tap “Set wallpaper”.\n3. If Android offers “Home screen / Home and lock screen”, choose either.\n\nAll three wallpapers are installed together: you can switch between them any time from the live wallpaper list.</string>
 </resources>

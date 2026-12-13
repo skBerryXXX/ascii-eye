@@ -28,14 +28,40 @@
         <service
             android:name=".EyeWallpaperService"
             android:exported="true"
-            android:label="@string/app_name"
+            android:label="@string/wp_eye"
             android:permission="android.permission.BIND_WALLPAPER">
             <intent-filter>
                 <action android:name="android.service.wallpaper.WallpaperService" />
             </intent-filter>
             <meta-data
                 android:name="android.service.wallpaper"
-                android:resource="@xml/wallpaper" />
+                android:resource="@xml/wallpaper_eye" />
+        </service>
+
+        <service
+            android:name=".SpiderWallpaperService"
+            android:exported="true"
+            android:label="@string/wp_spider"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/wallpaper_spider" />
+        </service>
+
+        <service
+            android:name=".RainWallpaperService"
+            android:exported="true"
+            android:label="@string/wp_rain"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/wallpaper_rain" />
         </service>
     </application>
 

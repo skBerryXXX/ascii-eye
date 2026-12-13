@@ -8,9 +8,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingLeft="24dp"
-        android:paddingTop="32dp"
-        android:paddingRight="24dp"
+        android:paddingLeft="20dp"
+        android:paddingTop="28dp"
+        android:paddingRight="20dp"
         android:paddingBottom="32dp">
 
         <TextView
@@ -30,17 +30,17 @@
             android:textColor="#FF8A8A8A"
             android:textSize="14sp" />
 
-        <Button
-            android:id="@+id/btn_set"
+        <LinearLayout
+            android:id="@+id/cards"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@string/set_wallpaper" />
+            android:layout_marginTop="20dp"
+            android:orientation="vertical" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="8dp"
             android:text="@string/settings_title"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -103,7 +103,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="28dp"
             android:text="@string/help_title"
             android:textSize="18sp"
             android:textStyle="bold" />
