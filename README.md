@@ -1,12 +1,11 @@
-# ASCII Eye — three character-drawn live wallpapers
+# ASCII Eye — two character-drawn live wallpapers
 
 Android live wallpapers: everything is drawn from characters on a black screen.
-One APK, three wallpapers in the system live-wallpaper list:
+One APK, two wallpapers in the system live-wallpaper list:
 
 | Wallpaper | What moves |
 | --- | --- |
 | **ASCII Eye** | A realistic black-and-white eye drawn from ASCII. Looks toward the finger, blinks every 2.5–6.5 s, drifts back to the centre ~2.5 s after release. |
-| **ASCII Spider** | A grey black-widow-style spider on a delicate orb web (spokes + logarithmic spiral, dew beads, silk shimmer). It walks after the direction you tilt the phone (or tap, if the launcher forwards taps), and its legs step while it moves. |
 | **ASCII Rain** | Sparse ASCII rain. Tilt shifts the wind, drops fall at different speeds in three depth layers. |
 
 Kotlin, `WallpaperService` + `Engine`, plain `Canvas` text. minSdk 26, no WebView,

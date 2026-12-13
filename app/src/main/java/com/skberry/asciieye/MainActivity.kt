@@ -42,7 +42,6 @@ class MainActivity : Activity() {
 
     private fun entries(): List<Entry> = listOf(
         Entry(R.string.wp_eye, EyeWallpaperService::class.java) { EyeScene() },
-        Entry(R.string.wp_spider, SpiderWallpaperService::class.java) { SpiderScene() },
         Entry(R.string.wp_rain, RainWallpaperService::class.java) { RainScene() }
     )
 

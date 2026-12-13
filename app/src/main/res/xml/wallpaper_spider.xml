@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<wallpaper xmlns:android="http://schemas.android.com/apk/res/android"
-    android:description="@string/wp_spider_desc"
-    android:label="@string/wp_spider"
-    android:settingsActivity="com.skberry.asciieye.MainActivity"
-    android:thumbnail="@drawable/ic_wallpaper_spider" />

@@ -236,10 +236,6 @@ class EyeWallpaperService : AsciiWallpaperService() {
     override fun createScene(): Scene = EyeScene()
 }
 
-class SpiderWallpaperService : AsciiWallpaperService() {
-    override fun createScene(): Scene = SpiderScene()
-}
-
 class RainWallpaperService : AsciiWallpaperService() {
     override fun createScene(): Scene = RainScene()
 }
