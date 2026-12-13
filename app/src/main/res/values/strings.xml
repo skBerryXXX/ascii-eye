@@ -6,7 +6,7 @@
     <string name="set_wallpaper">Set as wallpaper</string>
     <string name="settings_title">Settings</string>
     <string name="density_title">Grid density</string>
-    <string name="density_value">density %1$.2f (about %2$d columns)</string>
+    <string name="density_value">grid density ×%1$.2f of default</string>
     <string name="fps_title">Frame rate limit</string>
     <string name="fps_value">%1$d fps</string>
     <string name="tilt_title">Gyroscope tilt fallback</string>

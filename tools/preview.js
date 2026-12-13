@@ -42,7 +42,7 @@ function shade(u,v){
   }
   return b;
 }
-const W=1080,H=2400;
+const W=parseFloat(process.argv[3]||1080), H=parseFloat(process.argv[4]||2400);
 let cols=Math.max(90,Math.min(260,Math.round(W/3.4)));
 const cw=W/cols, fs=cw/.6, ch=fs*1.15;
 const rows=Math.floor(H/ch), R=W*0.38, cx=W/2, cy=rows*ch/2;

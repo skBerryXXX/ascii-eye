@@ -52,13 +52,16 @@ class EyeWallpaperService : WallpaperService() {
 
         private var w = 0f
         private var h = 0f
+        private var wL = 0f
+        private var hL = 0f
+        private var dpi = 1f
         private var cols = 100
         private var rows = 40
-        private var cw = 1f
-        private var ch = 1f
-        private var radius = 1f
-        private var cx = 0f
-        private var cy = 0f
+        private var cwL = 1f
+        private var chL = 1f
+        private var radiusL = 1f
+        private var cxL = 0f
+        private var cyL = 0f
 
         private var tx = 0f
         private var ty = 0f
@@ -160,8 +163,8 @@ class EyeWallpaperService : WallpaperService() {
         private fun currentT(): Float = (SystemClock.uptimeMillis() - startAt).toFloat()
 
         private fun aim(px: Float, py: Float) {
-            tx = (px - cx) / (w / 2f)
-            ty = (py - cy) / (h / 2f)
+            tx = (px / dpi - cxL) / (wL / 2f)
+            ty = (py / dpi - cyL) / (hL / 2f)
             last = currentT()
         }
 
@@ -183,19 +186,22 @@ class EyeWallpaperService : WallpaperService() {
                 ready = false
                 return
             }
-            cols = (w / (3.4f * density)).roundToInt().coerceIn(90, 260)
-            cw = w / cols.toFloat()
-            val textSize = cw / 0.6f
-            ch = textSize * 1.15f
-            paint.textSize = textSize
-            val mw = paint.measureText("M")
-            paint.letterSpacing = (cw - mw) / textSize
-            rows = max(1, floor(h / ch).toInt()).coerceAtMost(400)
+            dpi = this@EyeWallpaperService.resources.displayMetrics.density.let { if (it > 0f) it else 1f }
+            wL = w / dpi
+            hL = h / dpi
+            cols = (wL / (3.4f * density)).roundToInt().coerceIn(90, 260)
+            cwL = wL / cols.toFloat()
+            val textSizeL = cwL / 0.6f
+            chL = textSizeL * 1.15f
+            paint.textSize = textSizeL * dpi
+            val mwL = paint.measureText("M") / dpi
+            paint.letterSpacing = (cwL - mwL) / textSizeL
+            rows = max(1, floor(hL / chL).toInt()).coerceAtMost(400)
             if (rowV.size < rows) rowV = FloatArray(rows)
-            radius = w * 0.38f
-            cx = w / 2f
-            cy = rows * ch / 2f
-            for (r in 0 until rows) rowV[r] = ((r + 0.5f) * ch - cy) / radius
+            radiusL = wL * 0.38f
+            cxL = wL / 2f
+            cyL = rows * chL / 2f
+            for (r in 0 until rows) rowV[r] = ((r + 0.5f) * chL - cyL) / radiusL
             ready = true
         }
 
@@ -308,7 +314,7 @@ class EyeWallpaperService : WallpaperService() {
                 line.setLength(0)
                 var any = false
                 for (c in 0 until cols) {
-                    val u = ((c + 0.5f) * cw - cx) / radius
+                    val u = ((c + 0.5f) * cwL - cxL) / radiusL
                     val raw = shade(u, v)
                     val b = min(0.999f, max(0f, raw)).pow(0.85f)
                     val ch2 = RAMP[(b * 10f).toInt().coerceIn(0, 9)]
@@ -316,7 +322,7 @@ class EyeWallpaperService : WallpaperService() {
                     line.append(ch2)
                 }
                 if (!any) continue
-                val baseline = r * ch + ch / 2f - vOffset
+                val baseline = (r * chL + chL / 2f) * dpi - vOffset
                 canvas.drawText(line, 0, line.length, 0f, baseline, paint)
             }
         }

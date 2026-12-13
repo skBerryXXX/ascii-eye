@@ -59,7 +59,7 @@ class MainActivity : Activity() {
     }
 
     private fun densityLabel(d: Float): String =
-        getString(R.string.density_value, d, (100f / d).toInt())
+        getString(R.string.density_value, d)
 
     private fun openPicker() {
         val component = ComponentName(this, EyeWallpaperService::class.java)
