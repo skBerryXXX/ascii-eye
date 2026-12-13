@@ -1,31 +1,40 @@
-# ASCII Eye
+# ASCII Eye — three character-drawn live wallpapers
 
-Android live wallpaper: a black screen with a black-and-white eye drawn from ASCII
-characters. The eye follows your finger, blinks every 2.5–6.5 s and drifts back to
-the centre about 2.5 s after you lift the finger.
+Android live wallpapers: everything is drawn from characters on a black screen.
+One APK, three wallpapers in the system live-wallpaper list:
 
-Kotlin, `WallpaperService` + `Engine`, plain `Canvas` text drawing. minSdk 26,
-no WebView, no third-party libraries, no Compose.
-
-## Port notes
-
-The renderer is a 1:1 port of the reference HTML/JS: same `shade(u,v)`,
-same ramp `' .:-=+*#%@'`, same gaze/blink/smoothing constants.
-
-| JS | Android |
+| Wallpaper | What moves |
 | --- | --- |
-| `cols = round(W/3.4)` | same, clamped 90..260, divided by the density setting |
-| `cw = W/cols`, `fs = cw/0.6`, `ch = fs*1.15` | same |
-| `letter-spacing = cw - charWidth` | `Paint.setLetterSpacing((cw - measureText("M")) / fontSize)` |
-| per-row `<pre>` text | one `drawText` per row on a monospace `Paint` |
-| `requestAnimationFrame` | `Handler` loop at the fps setting (default 30), stopped when not visible |
+| **ASCII Eye** | A realistic black-and-white eye drawn from ASCII. Looks toward the finger, blinks every 2.5–6.5 s, drifts back to the centre ~2.5 s after release. |
+| **ASCII Spider** | A spider sitting on a silk web. It walks after the direction you tilt the phone (or tap, if the launcher forwards taps), and its legs step while it moves. |
+| **ASCII Rain** | Sparse ASCII rain. Tilt shifts the wind, drops fall at different speeds in three depth layers. |
 
-## Touches
+Kotlin, `WallpaperService` + `Engine`, plain `Canvas` text. minSdk 26, no WebView,
+no Compose, no third-party libraries.
 
-`setTouchEventsEnabled(true)` plus `onTouchEvent`. Many launchers do not forward
-touches to live wallpapers, so `onCommand("android.wallpaper.tap")` taps are
-forwarded too, and there is an accelerometer tilt fallback (on by default,
-switchable in settings).
+## Shared engine
+
+`AsciiSurface` builds the character grid in **dp** (so the cell size matches the
+browser reference: on a 1080 px/393 dp phone that is 116×134 cells and ~15 px
+monospace), and draws one `drawText` per row with `Paint.setLetterSpacing` so the
+character advance equals the cell width.
+
+`Scene` is the per-wallpaper maths: `update()` once per frame, `shade(u, v)` for
+every cell. `u, v` are screen coordinates in units of `0.38 × width / 2`, so
+`hypot(u, v)` is a true circle. Every scene gets `t`, `dt`, smoothed gaze `gx/gy`
+(-1..1 from tilt or touch), `vHalf`, `cellU`, `cellV`.
+
+Scenes are built from **soft distance fields** (gaussians as wide as a character
+cell) instead of hairline geometry: at a 1 × 2.2 cell aspect a 1-pixel line either
+breaks into dashes or eats a whole row, while a soft field stays continuous and
+reads as shading.
+
+## Input
+
+Touches (`setTouchEventsEnabled`, `onTouchEvent`, `onCommand("android.wallpaper.tap")`)
+plus an accelerometer tilt fallback that is **on by default**, because most
+launchers never forward touches to live wallpapers on the home screen. Gaze decays
+to the centre 2.5 s after the last input.
 
 ## Build
 
@@ -38,10 +47,16 @@ gh run download <id> -n ascii-eye-apk -D apk
 adb install -r apk/ascii-eye.apk
 ```
 
-Then: long-press the home screen → Wallpapers → Live wallpapers → **ASCII Eye** →
-Set wallpaper.
+Then: long-press the home screen → Wallpapers → Live wallpapers → pick one.
 
 ## Settings
 
-Grid density, frame-rate limit (10–60 fps) and the tilt fallback. Stored in the
-`ascii_eye` shared preferences, read on every wallpaper start.
+Grid density, frame-rate limit (10–60 fps), tilt fallback on/off. Stored in the
+`ascii_eye` shared preferences and re-read whenever a wallpaper becomes visible.
+
+## Tools
+
+`tools/scenes.js` is the JavaScript prototype of every scene (the Kotlin classes
+are transcriptions), `tools/scenegen.js` renders a scene into an ASCII grid and
+`tools/render.py` turns that grid into a PNG preview.
+`tools/check.js` compares the eye port against the original HTML reference.
